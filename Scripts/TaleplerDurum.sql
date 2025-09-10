@@ -1,0 +1,3 @@
+ALTER TABLE Talepler 
+ADD Durum NVARCHAR(50) NOT NULL DEFAULT 'Bekliyor';
+

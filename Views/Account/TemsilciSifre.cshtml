@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Temsilci Şifresi Oluştur";
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<div class="container mt-5">
+    <h2>Temsilci Şifresi Oluşturma Aracı</h2>
+    <p>Bu araç, müşteri temsilcileri için manuel olarak veritabanına eklenecek şifre hash ve tuz değerlerini üretmenizi sağlar.</p>
+    <p class="text-danger">**Önemli:** Bu sayfa sadece geliştirme amaçlıdır ve canlı ortamda kesinlikle aktif bırakılmamalıdır.</p>
+
+    <form asp-controller="Account" asp-action="TemsilciSifre" method="post">
+        <div class="mb-3">
+            <label for="plainPassword" class="form-label">Şifre Girin:</label>
+            <input type="text" id="plainPassword" name="plainPassword" class="form-control" placeholder="Bir şifre girin..." required />
+        </div>
+        <button type="submit" class="btn btn-primary">Şifre Oluştur</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(ViewBag.GeneratedHash))
+    {
+        <div class="mt-4 p-3 border rounded bg-light">
+            <h4>Oluşturulan Değerler:</h4>
+            <div class="mb-2">
+                <strong>Hash:</strong> <code>@ViewBag.GeneratedHash</code> <br>
+                <button class="btn btn-sm btn-outline-secondary mt-1" onclick="copyToClipboard('hashValue')">Kopyala</button>
+                <input type="hidden" id="hashValue" value="@ViewBag.GeneratedHash">
+            </div>
+            <div>
+                <strong>Salt:</strong> <code>@ViewBag.GeneratedSalt</code> <br>
+                <button class="btn btn-sm btn-outline-secondary mt-1" onclick="copyToClipboard('saltValue')">Kopyala</button>
+                <input type="hidden" id="saltValue" value="@ViewBag.GeneratedSalt">
+            </div>
+            <p class="mt-3 text-success">Bu değerleri kopyalayıp veritabanınızdaki Kullanicilar tablosuna temsilci kaydı eklerken kullanabilirsiniz.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function copyToClipboard(elementId) {
+            var copyText = document.getElementById(elementId);
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); 
+            document.execCommand("copy");
+            alert("Kopyalandı: " + copyText.value);
+        }
+    </script>
+}

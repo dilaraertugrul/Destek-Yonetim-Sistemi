@@ -1,0 +1,10 @@
+@model List<ProjectBasics.Models.Kategori>
+
+<h2>Alt Kategoriler</h2>
+<ul>
+    @foreach(var kat in Model)
+    {
+        <li>@kat.Ad</li>
+    }
+</ul>
+<a asp-controller="Kategori" asp-action="UstKategoriler">Üst Kategorilere Dön</a>

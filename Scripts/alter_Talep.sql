@@ -1,0 +1,4 @@
+ALTER TABLE Talep
+ADD TemsilciYaniti NVARCHAR(MAX),
+Yanitlandi BIT DEFAULT 0;
+SELECT TOP 7 * FROM Talep;

@@ -1,0 +1,102 @@
+@model ProjectBasics.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Müşteri Ol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(to bottom right, #fce3c3, #fbb174, #f8a154);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 40px;
+    }
+
+    .register-container {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .btn-albaraka {
+        background-color: #f47c20;
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-albaraka:hover {
+        background-color: #d96c18;
+    }
+</style>
+
+<div class="register-container">
+    <h2 class="text-center mb-4">Müşteri Ol</h2>
+
+    <form asp-action="Register" method="post">
+        <div class="mb-3">
+            <label asp-for="TcNo" class="form-label"></label>
+            <input asp-for="TcNo" class="form-control" />
+            <span asp-validation-for="TcNo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Sifre" class="form-label"></label>
+            <input asp-for="Sifre" type="password" class="form-control" />
+            <span asp-validation-for="Sifre" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SifreTekrar" class="form-label"></label>
+            <input asp-for="SifreTekrar" type="password" class="form-control" />
+            <span asp-validation-for="SifreTekrar" class="text-danger"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Ad" class="form-label"></label>
+            <input asp-for="Ad" class="form-control" />
+            <span asp-validation-for="Ad" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Soyad" class="form-label"></label>
+            <input asp-for="Soyad" class="form-control" />
+            <span asp-validation-for="Soyad" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Telefon" class="form-label"></label>
+            <input asp-for="Telefon" class="form-control" />
+            <span asp-validation-for="Telefon" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Eposta" class="form-label"></label>
+            <input asp-for="Eposta" class="form-control" />
+            <span asp-validation-for="Eposta" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Adres" class="form-label"></label>
+            <textarea asp-for="Adres" class="form-control"></textarea>
+            <span asp-validation-for="Adres" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-albaraka">Müşteri Ol</button>
+        <div asp-validation-summary="ModelOnly" class="text-danger mt-3"></div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

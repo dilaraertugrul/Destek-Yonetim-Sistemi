@@ -1,0 +1,103 @@
+@model ProjectBasics.Models.TalepYanitViewModel
+
+@{
+    ViewData["Title"] = "Talebi Yanıtla";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-warning text-dark py-3">
+            <h3 class="mb-0 text-center">Talep Yanıtlama Ekranı</h3>
+        </div>
+        <div class="card-body p-4">
+            <h4 class="card-title text-secondary mb-4">Talep Detayları</h4>
+
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>Talep ID:</strong></div>
+                <div class="col-md-9">@Model.Id</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>Başlık:</strong></div>
+                <div class="col-md-9">@Model.Baslik</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>Açıklama:</strong></div>
+                <div class="col-md-9">@Model.Icerik</div> 
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>Kategori:</strong></div>
+                <div class="col-md-9">@Model.KategoriAdi</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>Oluşturulma Tarihi:</strong></div>
+                <div class="col-md-9">@Model.Tarih.ToString("dd.MM.yyyy HH:mm")</div> 
+            </div>
+            <div class="row mb-4">
+                <div class="col-md-3"><strong>Dosya:</strong></div>
+                <div class="col-md-9">
+                    @if (!string.IsNullOrEmpty(Model.DosyaYolu)) 
+                    {
+                        <a href="@Model.DosyaYolu" target="_blank" class="btn btn-sm btn-outline-info">Dosyayı Görüntüle</a>
+                    }
+                    else
+                    {
+                        <span>Dosya Yüklenmedi</span>
+                    }
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h4 class="card-title text-secondary mb-4">Yanıt Yaz</h4>
+            <form asp-controller="Temsilci" asp-action="Yanitla" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Yanit" class="form-label">Yanıtınız:</label>
+                    <textarea asp-for="Yanit" class="form-control" rows="6" placeholder="Yanıtınızı buraya yazınız..."></textarea>
+                    <span asp-validation-for="Yanit" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="YuklenenDosya" class="form-label">Dosya Yükle:</label>
+                    <input type="file" asp-for="YuklenenDosya" class="form-control" />
+                    <span asp-validation-for="YuklenenDosya" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-controller="Temsilci" asp-action="TalepleriListele" class="btn btn-secondary">Geri Dön</a>
+                    <button type="submit" class="btn btn-success">Yanıtı Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-header.bg-warning {
+        background-color: #f47c20 !important;
+        color: white !important;
+    }
+    .btn-success {
+        background-color: #199235;
+        border-color: #199235;
+        color: white;
+    }
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+    .btn-outline-info {
+        color: #17a2b8;
+        border-color: #17a2b8;
+    }
+    .btn-outline-info:hover {
+        background-color: #17a2b8;
+        color: white;
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

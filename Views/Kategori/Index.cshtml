@@ -1,0 +1,27 @@
+@model List<ProjectBasics.Models.Kategori>
+
+@{
+    ViewData["Title"] = "Kategori Listesi";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Kategori Adı</th>
+            <th>Üst Kategori Id</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kategori in Model)
+        {
+            <tr>
+                <td>@kategori.Id</td>
+                <td>@kategori.Ad</td>
+                <td>@kategori.UstKategoriId?.ToString() ?? "Yok"</td>
+            </tr>
+        }
+    </tbody>
+</table>

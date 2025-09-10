@@ -1,0 +1,3 @@
+ALTER TABLE Talep
+ADD TemsilciYaniti NVARCHAR(MAX) NULL,
+    Yanitlandi BIT NOT NULL DEFAULT 0;

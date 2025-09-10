@@ -1,0 +1,23 @@
+@model List<ProjectBasics.Models.Kategori>
+
+<h2>Kategori Seç</h2>
+
+<form method="post" asp-action="TalepOlustur">
+    <label for="kategori">Kategori:</label>
+
+    <select id="kategori" name="KategoriId" class="form-control" required>
+        <option value="">--Kategori Seç--</option>
+
+        @foreach (var ustKategori in Model.Where(k => k.UstKategoriId == null))
+        {
+            <optgroup label="@ustKategori.Ad">
+                @foreach (var altKategori in ustKategori.AltKategoriler)
+                {
+                    <option value="@altKategori.Id">@altKategori.Ad</option>
+                }
+            </optgroup>
+        }
+    </select>
+
+    <button type="submit" class="btn btn-primary mt-3">Talep Oluştur</button>
+</form>

@@ -1,0 +1,292 @@
+@model List<IGrouping<int, ProjectBasics.Models.Talep>> 
+@using ProjectBasics.Models; @* Talep modeli için using ekliyoruz *@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temsilci Paneli - Talepler (@ViewBag.CurrentStatus)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom right, #fce3c3, #fbb174, #f8a154);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; 
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            position: relative; 
+        }
+
+        .animate-bounce-slow {
+            animation: bounce-slow 2s infinite ease-in-out;
+        }
+
+        .btn-primary-gradient {
+            background-image: linear-gradient(to right, #4F46E5 0%, #6366F1 50%, #4F46E5 100%);
+            background-size: 200% auto;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-primary-gradient:hover {
+            background-position: right center;
+            box-shadow: 0 8px 25px -8px rgba(99, 102, 241, 0.6);
+        }
+        .btn-secondary-gradient {
+            background-image: linear-gradient(to right, #10B981 0%, #34D399 50%, #10B981 100%);
+            background-size: 200% auto;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-secondary-gradient:hover {
+            background-position: right center;
+            box-shadow: 0 8px 25px -8px rgba(52, 211, 153, 0.6);
+        }
+        .btn-warning-gradient {
+            background-image: linear-gradient(to right, #F59E0B 0%, #FBBF24 50%, #F59E0B 100%);
+            background-size: 200% auto;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-warning-gradient:hover {
+            background-position: right center;
+            box-shadow: 0 8px 25px -8px rgba(251, 191, 36, 0.6);
+        }
+        .top-white-strip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 0.75rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+        .top-white-strip img {
+            height: 50px;
+            margin-right: 0.5rem;
+        }
+        .top-white-strip span {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.25rem;
+        }
+
+        .main-content-area {
+            padding-top: 80px; 
+            width: 100%;
+            max-width: 1200px; 
+            margin: 0 auto; 
+            flex-grow: 1; 
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 60px; 
+        }
+        .table-container {
+            max-height: 60vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            background-color: white; 
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #f8f8f8;
+            font-weight: 600;
+            color: #4a5568;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover {
+            background-color: #f0f4f8;
+        }
+        .status-bekliyor {
+            background-color: #fef3c7;
+            color: #b45309;
+            padding: 4px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-yanitlandi {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 4px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .card-header-custom {
+            background-color: #f47c20 !important; 
+            color: white !important;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,.125);
+            border-radius: 0.75rem 0.75rem 0 0; 
+        }
+    </style>
+</head>
+<body>
+    <div class="top-white-strip">
+        <img src="~/img/logo.svg.png" alt="Albaraka Türk" class="logo-img" asp-append-version="true">
+    </div>
+    <div class="main-content-area">
+        <div class="bg-white p-8 md:p-10 rounded-2xl shadow-2xl w-full mb-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-extrabold text-gray-800 mb-2 leading-tight">
+                    @if (ViewBag.CurrentStatus == "Bekliyor")
+                    {
+                        <span>Bekleyen Talepler</span>
+                    }
+                    else if (ViewBag.CurrentStatus == "Yanıtlandı")
+                    {
+                        <span>Yanıtlanan Talepler</span>
+                    }
+                    else
+                    {
+                        <span>Tüm Müşteri Talepleri</span> 
+                    }
+                </h1>
+                <p class="text-lg text-gray-600">Sistemdeki Tüm Müşteri Taleplerini Buradan Yönetebilirsiniz.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <a href="/Temsilci/TalepleriListele?durum=Bekliyor" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-full shadow-lg text-white btn-warning-gradient focus:outline-none focus:ring-4 focus:ring-yellow-300">
+                    <i class="fas fa-hourglass-half mr-2 text-lg"></i>
+                    Bekleyen Talepleri Görüntüle
+                </a>
+                <a href="/Temsilci/TalepleriListele?durum=Yanıtlandı" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-full shadow-lg text-white btn-secondary-gradient focus:outline-none focus:ring-4 focus:ring-green-300">
+                    <i class="fas fa-check-circle mr-2 text-lg"></i>
+                    Yanıtlanan Talepleri Görüntüle
+                </a>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-10 text-gray-600 bg-gray-50 rounded-lg shadow-inner">
+                    <p class="text-xl font-semibold mb-2">Gösterilecek Talep Bulunmuyor.</p>
+                    <p>Mevcut Filtrelemeye Göre Herhangi Bir Talep Kaydı Yok.</p>
+                </div>
+            }
+            else
+            {
+                foreach (var userGroup in Model)
+                {
+                    <div class="card mb-6 shadow-lg rounded-xl">
+                        <div class="card-header-custom text-center"> 
+                            <h4 class="mb-0 text-white font-bold">Kullanıcı ID: @userGroup.Key</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="table-container">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Talep ID
+                                            </th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Başlık
+                                            </th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Kategori
+                                            </th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Durum
+                                            </th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Tarih
+                                            </th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                İşlemler
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        @foreach (var talep in userGroup)
+                                        {
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                                    @talep.Id
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                                                    @talep.Baslik
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                                                    @talep.KategoriAdi
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                    @{
+                                                        string statusClass = "";
+                                                        switch (talep.Durum)
+                                                        {
+                                                            case "Bekliyor":
+                                                                statusClass = "status-bekliyor";
+                                                                break;
+                                                            case "Yanıtlandı":
+                                                                statusClass = "status-yanitlandi";
+                                                                break;
+                                                            default:
+                                                                statusClass = "";
+                                                                break;
+                                                        }
+                                                    }
+                                                    <span class="@statusClass">@talep.Durum</span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                                                    @talep.Tarih.ToShortDateString()
+                                                </td>
+                                               <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium">
+                                                    @if (talep.Durum == "Bekliyor")
+                                                    {
+                                                        <a href="@Url.Action("Yanitla", "Temsilci", new { id = talep.Id })" class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                                            Yanıtla
+                                                        </a>
+                                                    }
+                                                    else if (talep.Durum == "Yanıtlandı")
+                                                    {
+                                                        <a href="@Url.Action("Yanitla", "Temsilci", new { id = talep.Id })" class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                                            Düzenle
+                                                        </a>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+             <div class="mt-8 flex justify-center gap-4"> 
+                <a href="/Temsilci" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-full shadow-lg text-white btn-primary-gradient focus:outline-none focus:ring-4 focus:ring-blue-300">
+                    <i class="fas fa-arrow-left mr-2 text-lg"></i>
+                    Panele Geri Dön
+                </a>
+                <a href="@Url.Action("TalepleriListele", "Temsilci", new { durum = "" })" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-full shadow-lg text-white btn-warning-gradient focus:outline-none focus:ring-4 focus:ring-yellow-300">
+                    <i class="fas fa-list-alt mr-2 text-lg"></i>
+                    Tüm Talepleri Görüntüle
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

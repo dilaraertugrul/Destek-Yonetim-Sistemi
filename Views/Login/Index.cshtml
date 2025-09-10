@@ -1,0 +1,237 @@
+@{
+    ViewData["Title"] = "Giriş Yap";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="main-container flex flex-col lg:flex-row items-center justify-center p-6 mx-auto my-8 gap-8">
+    
+    <!-- Banner Kısmı -->
+    <div id="campaign-banner" class="w-full lg:w-1/2 rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+        <a href="#" id="banner-link" class="block relative">
+            <img id="banner-image" class="w-full h-64 md:h-80 lg:h-96 object-cover" src="/wwwroot/img/ogrenci_kampanyasi.png" alt="Kampanya Resmi">
+            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-6">
+                <div class="text-white">
+                    <h2 id="banner-title" class="text-2xl font-bold mb-1 drop-shadow-lg"></h2>
+                    <p id="banner-description" class="text-sm drop-shadow-lg"></p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="login-box shadow-lg animate__animated animate__fadeInDown w-full lg:w-1/2">
+        <div class="text-center mb-4">
+            <h2 class="text-center mb-4 text-albaraka-dark font-weight-bold">Hoş Geldiniz!</h2>
+            <p class="text-muted">Lütfen Giriş Bilgilerinizi Giriniz.</p>
+        </div>
+
+        <form method="post" asp-controller="Login" asp-action="Index">
+            <div class="form-group mb-3 position-relative">
+                <label for="tcNo" class="form-label">TC Kimlik No</label>
+                <i class="fas fa-user-circle input-icon"></i>
+                <input type="text" name="tcNo" class="form-control" required placeholder="TC Kimlik Numaranızı Giriniz" />
+            </div>
+
+            <div class="form-group mb-3 position-relative">
+                <label for="sifre" class="form-label">Şifre</label>
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" name="sifre" class="form-control" required placeholder="Şifrenizi Giriniz" />
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="kullaniciTipi" class="form-label">Kullanıcı Tipi</label>
+                <select name="kullaniciTipi" class="form-control">
+                    <option value="Bireysel">Bireysel</option>
+                    <option value="Temsilci">Temsilci</option>
+                </select>
+            </div>
+
+            @if (ViewBag.Hata != null)
+            {
+                <div class="alert alert-danger animate__animated animate__shakeX">@ViewBag.Hata</div>
+            }
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-albaraka btn-lg animate__animated animate__pulse">Giriş Yap</button>
+            </div>
+
+            <div class="text-center mt-4">
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-albaraka btn-lg animate__animated animate__fadeInUp">Müşteri Ol</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+}
+
+<style>
+    .main-container {
+        min-height: calc(100vh - 80px); 
+    }
+
+    .login-box {
+        background-color: white;
+        padding: 40px 30px; 
+        border-radius: 15px; 
+        width: 100%;
+        max-width: 450px; 
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+        box-sizing: border-box;
+        position: relative; 
+        overflow: hidden; 
+    }
+
+    .login-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 10px;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+    }
+
+    .login-logo {
+        max-height: 50px; 
+        width: auto;
+        margin-bottom: 20px;
+    }
+
+    .text-albaraka-dark {
+        color: #040404; 
+    }
+
+    .form-label {
+        font-weight: 600; 
+        color: #555; 
+        margin-bottom: 5px;
+    }
+
+    .form-control {
+        border: 1px solid #ddd; 
+        border-radius: 8px; 
+        padding: 10px 15px;
+        padding-left: 40px; 
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #f9f9f9;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #f47c20; 
+        box-shadow: 0 0 0 0.25rem rgba(244, 124, 32, 0.25);
+        background-color: #fff;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 65%; 
+        transform: translateY(-50%);
+        color: #f47c20; 
+        font-size: 1.1rem;
+    }
+
+    .btn-albaraka {
+        background-color: #f47c20;
+        color: white;
+        font-weight: 700; 
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        letter-spacing: 0.5px; 
+    }
+
+    .btn-albaraka:hover {
+        background-color: #d96c18;
+        transform: translateY(-2px); 
+    }
+
+    .btn-outline-albaraka {
+        background-color: transparent;
+        color: #f47c20;
+        border: 2px solid #f47c20;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .btn-outline-albaraka:hover {
+        background-color: #f47c20;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .alert {
+        font-weight: 500;
+        border-radius: 8px;
+        margin-top: 15px;
+    }
+    .animate__animated {
+        -webkit-animation-duration: 1s;
+        animation-duration: 1s;
+        -webkit-animation-fill-mode: both;
+        animation-fill-mode: both;
+    }
+    .animate__fadeInDown {
+        -webkit-animation-name: fadeInDown;
+        animation-name: fadeInDown;
+    }
+    
+    .animate__pulse {
+        -webkit-animation-name: pulse;
+        animation-name: pulse;
+    }
+    .animate__fadeInUp {
+        -webkit-animation-name: fadeInUp;
+        animation-name: fadeInUp;
+    }
+    .animate__shakeX {
+        -webkit-animation-name: shakeX;
+        animation-name: shakeX;
+    }
+    @@keyframes fadeInDown {
+        from { opacity: 0; transform: translate3d(0, -100%, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @@keyframes zoomIn {
+        from { opacity: 0; transform: scale3d(0.3, 0.3, 0.3); }
+        50% { opacity: 1; }
+    }
+    @@keyframes pulse {
+        from { transform: scale3d(1, 1, 1); }
+        50% { transform: scale3d(1.05, 1.05, 1.05); }
+        to { transform: scale3d(1, 1, 1); }
+    }
+    @@keyframes fadeInUp {
+        from { opacity: 0; transform: translate3d(0, 100%, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @@keyframes shakeX {
+        from, to { transform: translate3d(0, 0, 0); }
+        10%, 30%, 50%, 70%, 90% { transform: translate3d(-10px, 0, 0); }
+        20%, 40%, 60%, 80% { transform: translate3d(10px, 0, 0); }
+    }
+</style>
+
+<script>
+    const bannerData = {
+        image: 'https://placehold.co/800x600/f47c20/ffffff?text=Yeni+Kampanya', 
+        title: 'Öğrencilere Özel Fırsat!',
+        description: 'Faizsiz, komisyonsuz ve hesap işletim ücreti olmadan bankacılık deneyimi için hemen müşteri olun.',
+        link: '#' 
+    };
+
+    document.getElementById('banner-image').src = bannerData.image;
+    document.getElementById('banner-title').textContent = bannerData.title;
+    document.getElementById('banner-description').textContent = bannerData.description;
+    document.getElementById('banner-link').href = bannerData.link;
+</script>

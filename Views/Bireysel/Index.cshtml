@@ -1,0 +1,239 @@
+@model ProjectBasics.Models.TalepOluşturViewModel;
+
+@{
+    ViewData["Title"] = "Bireysel Kullanıcı";
+}
+
+<h2>Hoş Geldiniz Bireysel Kullanıcı!</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mesaj"]
+    </div>
+}
+
+<p>Burada Bireysel Müşteriye Özel İşlemler Yapılabilir.</p>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Yeni Destek Talebi</h5>
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <li>@error.ErrorMessage</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+ 
+                    <div class="alert alert-info destek-alert" role="alert">
+                        <h5 class="mb-2">Destek Talebi Oluşturma Süreci</h5>
+                        <p>
+                            Lütfen aşağıdaki formu eksiksiz doldurarak destek talebinizi iletiniz. Talebiniz sistemimize kaydedilecek ve en kısa sürede destek ekibimiz tarafından değerlendirilerek sizinle iletişime geçilecektir.
+                        </p>
+                        <p>
+                            Daha önce açtığınız benzer talepler varsa, sistem size öneri olarak sunacaktır. Bu sayede daha önceki çözümlere hızlıca ulaşabilirsiniz.
+                        </p>
+                    </div>
+                    <form asp-action="TalepOlustur" asp-controller="Bireysel" method="post" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label class="form-label">Ana Kategori</label>
+
+                            @{ var anaKategoriler = ViewBag.AnaKategoriler as SelectList; }
+                            <select id="AnaKategoriId" name="AnaKategoriId" class="form-select">
+
+                                <option value="">--Kategori Seç--</option>
+                                @if (anaKategoriler != null){
+                                    foreach (var kategori in anaKategoriler){
+                                        <option value="@kategori.Value">@kategori.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="KategoriId" class="form-label">Alt Kategori</label>
+                            <select asp-for="KategoriId" id="AltKategoriId" class="form-select">
+                                <option value="">-- Önce Ana Kategori Seçiniz --</option>
+                            </select>
+                            <span asp-validation-for="KategoriId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Baslik" class="form-label"></label> 
+                            <input asp-for="Baslik" id="baslikInput" type="text" class="form-control" placeholder="Bir Başlık Yazınız" /> 
+                            <span asp-validation-for="Baslik" class="text-danger"></span> 
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Aciklama" class="form-label"></label> 
+                            <textarea asp-for="Aciklama" id="aciklamaInput" class="form-control" rows="4" placeholder="Sorununuzu detaylı bir şekilde açıklayınız"></textarea> 
+                            <span asp-validation-for="Aciklama" class="text-danger"></span> 
+                        </div>
+
+                        <div id="benzerTaleplerContainer" class="mt-3">
+                            
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Dosya" class="form-label">Dosya Ekle (opsiyonel)</label>
+                            <input type="file" asp-for="Dosya" class="form-control" />
+                            <span asp-validation-for="Dosya" class="text-danger"></span> 
+                        </div>
+
+                        <button type="submit" class="btn btn-albaraka">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Son Talepleriniz</h5>
+                    @if (ViewBag.SonTalepler != null && ((List<ProjectBasics.Models.Talep>)ViewBag.SonTalepler).Any())
+                    {
+                        <table class="table table-bordered table-striped mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Başlık</th>
+                                    <th>Kategori</th>
+                                    <th>Tarih</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var talep in (List<ProjectBasics.Models.Talep>)ViewBag.SonTalepler)
+                                {
+                                    <tr>
+                                        <td>@talep.Baslik</td>
+                                        <td>@talep.KategoriAdi</td>
+                                        <td>@talep.Tarih.ToShortDateString()</td>
+                                        <td>@(string.IsNullOrEmpty(talep.Yanit) ? "Bekliyor" : "Yanıtlandı")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <a asp-controller="Bireysel" asp-action="Taleplerim" class="btn btn-albaraka mt-3">Tüm Taleplerimi Gör</a>
+                    }
+                    else
+                    {
+                        <p class="mt-3">Henüz oluşturulmuş bir talebiniz bulunmamaktadır.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $('#AnaKategoriId').on('change', function () {
+            var anaKategoriId = $(this).val();
+            var altKategoriSelect = $('#AltKategoriId');
+            altKategoriSelect.empty();
+            
+            altKategoriSelect.append($('<option>').text('-- Önce Ana Kategori Seçiniz --').attr('value', ''));
+
+            if (anaKategoriId) {
+                $.getJSON('@Url.Action("AltKategorilerGetir", "Bireysel")', { anaKategoriId: anaKategoriId }, function (data) {
+                    $.each(data, function (i, item) {
+                        altKategoriSelect.append($('<option>').text(item.ad).attr('value', item.id));
+                    });
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const aciklamaInput = document.getElementById('aciklamaInput');
+            const baslikInput = document.getElementById('baslikInput');
+            const container = document.getElementById('benzerTaleplerContainer');
+            let typingTimer; 
+
+            async function benzerTalepleriGetir(aramaMetni) {
+                if (aramaMetni.length < 3) {
+                    container.innerHTML = '';
+                    return;
+                }
+                
+                const apiUrl = `/Bireysel/BenzerTalepleriBul?aramaMetni=${encodeURIComponent(aramaMetni)}`;
+
+                try {
+                    const response = await fetch(apiUrl);
+                    const talepler = await response.json();
+
+                    container.innerHTML = ''; 
+
+                    if (talepler && talepler.length > 0) {
+                        let html = '<div class="alert alert-warning" role="alert"><h6>Daha önce açtığınız benzer talepler bulundu:</h6><ul class="list-group list-group-flush">';
+                        talepler.forEach(talep => {
+                            html += `<li class="list-group-item">
+                                        <strong>${talep.baslik}</strong><br>
+                                        ${talep.aciklama.substring(0, 70)}...
+                                        <a href="/Bireysel/TalepDetay/${talep.id}" class="btn btn-sm btn-info float-end">Detay</a>
+                                    </li>`;
+                        });
+                        html += '</ul></div>';
+                        container.innerHTML = html;
+                    } else {
+                        container.innerHTML = '<div class="alert alert-success" role="alert"> Bu talebe benzer bir kayıt bulunamadı.</div>';
+                    }
+                } catch (error) {
+                    console.error('Benzer talepler yüklenirken hata oluştu:', error);
+                    container.innerHTML = '<div class="alert alert-danger" role="alert">Arama sırasında bir hata oluştu.</div>';
+                }
+            }
+
+            [baslikInput, aciklamaInput].forEach(input => {
+                input.addEventListener('input', () => {
+                    clearTimeout(typingTimer); 
+                    typingTimer = setTimeout(() => {
+                        const baslikMetni = baslikInput.value;
+                        const aciklamaMetni = aciklamaInput.value;
+                        const aramaMetni = baslikMetni + " " + aciklamaMetni;
+                        benzerTalepleriGetir(aramaMetni.trim());
+                    }, 500); 
+                });
+            });
+        });
+    </script>
+}
+
+<style>
+    body {
+        background: linear-gradient(to bottom right, #fce3c3, #fbb174, #f8a154);
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .btn-albaraka {
+        background-color: #f47c20;
+        color: white;
+        font-weight: bold;
+    }
+
+    .btn-albaraka:hover {
+        background-color: #dd6b1d;
+    }
+
+    .destek-alert {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .list-group-item {
+        background-color: transparent !important;
+        border-color: rgba(0, 0, 0, 0.125) !important;
+    }
+</style>

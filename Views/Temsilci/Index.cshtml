@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temsilci Paneli</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Inter for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles for the body */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Enhanced gradient background */
+            background: linear-gradient(135deg, #f7d9c4 0%, #fbc29b 50%, #f8a154 100%); /* Softer, more vibrant orange tones */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Align content to start, respecting top strip */
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Keyframe for a more subtle bounce animation */
+        @@keyframes bounce-subtle {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px); /* Smaller bounce height */
+            }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 2s infinite ease-in-out;
+        }
+
+        /* Gradient for buttons with refined hover effect */
+        .btn-primary-gradient {
+            background-image: linear-gradient(to right, #2E86C1 0%, #3498DB 50%, #2E86C1 100%); /* Blue tones */
+            background-size: 200% auto;
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Initial shadow */
+        }
+        .btn-primary-gradient:hover {
+            background-position: right center; /* Shifts gradient on hover */
+            box-shadow: 0 10px 30px -10px rgba(52, 152, 219, 0.7); /* Larger, more intense shadow on hover */
+            transform: translateY(-2px); /* Slight lift */
+        }
+
+        /* White strip at the top for logo */
+        .top-white-strip {
+            position: fixed; /* Fixed position to stay at top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 0.75rem 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); /* Stronger shadow */
+            display: flex;
+            align-items: center;
+            z-index: 1000; /* Ensure it stays on top of other content */
+        }
+        .top-white-strip img {
+            height: 45px; /* Slightly adjusted height for balance */
+            margin-right: 0.75rem; /* More space */
+        }
+        
+        /* Main content area to hold the dashboard card */
+        .main-content-area {
+            padding-top: 100px; /* Space for fixed top strip */
+            width: 100%;
+            max-width: 800px; /* Increased max-width for content */
+            margin: auto; /* Center vertically and horizontally by taking available space */
+            flex-grow: 1; 
+            padding-left: 1.5rem; /* px-6 */
+            padding-right: 1.5rem; /* px-6 */
+            padding-bottom: 2rem; /* pb-8 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Center the card within the area */
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            .top-white-strip {
+                padding: 0.5rem 1rem;
+            }
+            .top-white-strip img {
+                height: 40px;
+            }
+            .main-content-area {
+                padding-top: 80px; /* Adjust for smaller strip on mobile */
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            .bg-white {
+                padding: 2rem; /* Reduce padding on smaller screens */
+            }
+            .text-3xl {
+                font-size: 2rem;
+            }
+            .text-lg {
+                font-size: 1rem;
+            }
+            /* Button adjustments for mobile */
+            .btn-primary-gradient {
+                padding: 0.75rem 1rem; /* Smaller padding */
+                font-size: 0.9rem; /* Smaller font size */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top White Strip with Albaraka Logo -->
+    <div class="top-white-strip">
+        <!-- Make sure your logo path is correct for your ASP.NET Core MVC project setup. -->
+        <!-- For a pure HTML file, ensure 'img/logo.svg.png' is relative to this HTML file. -->
+        <img src="img/logo.svg.png" alt="Albaraka Türk" class="logo-img">
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content-area">
+        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl w-full max-w-lg transition-all duration-300 ease-in-out transform hover:scale-105">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-extrabold text-gray-800 mb-4 leading-tight">
+                    Temsilci Paneli
+                </h1>
+                <p class="text-xl text-gray-600">Hoş geldiniz! Yapmak istediğiniz işlemi seçin.</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-6">
+                <!-- Butonun boyutları ve metin boyutu küçültüldü ve maksimum genişliği sınırlandırıldı -->
+                <a href="/Temsilci/TalepleriListele" class="inline-flex items-center justify-center px-6 py-3 text-lg font-semibold rounded-full shadow-lg text-white btn-primary-gradient max-w-sm w-full focus:outline-none focus:ring-4 focus:ring-blue-400 animate-bounce-subtle">
+                    <i class="fas fa-list-alt mr-3 text-xl"></i>
+                    Tüm Talepleri Görüntüle
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
